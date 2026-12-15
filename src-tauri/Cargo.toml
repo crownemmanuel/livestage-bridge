@@ -1,6 +1,6 @@
 [package]
 name = "livestage-bridge"
-version = "0.1.0"
+version = "0.2.0"
 description = "LiveStage Bridge: a picture on the projector, chosen by LiveStage or by hand"
 authors = ["Salvation Productions"]
 license = ""

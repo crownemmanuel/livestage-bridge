@@ -1,7 +1,7 @@
 {
   "name": "livestage-bridge",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "LiveStage Bridge: shows a picture full screen on a projector, chosen by LiveStage over the network or by hand.",
   "scripts": {
