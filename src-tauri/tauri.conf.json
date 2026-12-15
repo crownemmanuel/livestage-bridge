@@ -1,0 +1,47 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "LiveStage Bridge",
+  "version": "../package.json",
+  "identifier": "org.salvation.livestagebridge",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1437",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "LiveStage Bridge",
+        "url": "index.html",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 900,
+        "minHeight": 560,
+        "center": true,
+        "backgroundColor": "#0b0d12"
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": { "enable": true, "scope": ["$APPDATA/**", "$APPDATA/images/*"] }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "category": "Entertainment",
+    "shortDescription": "A picture on the projector behind the set, driven by LiveStage",
+    "resources": { "../defaults/": "defaults/" },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgzQ0FCQzJEMDU3OTAwNjgKUldSb0FIa0ZMYnpLZzhaNHJBTGxBZ3pMMDBBcktleHZvNGsrcXFIdEJueEJwNUhKMFJ6MjJ2RDcK",
+      "endpoints": ["https://github.com/crownemmanuel/livestage-bridge/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}
