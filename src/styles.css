@@ -26,7 +26,8 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; }
 /* ---------------------------------------------------------------- the picture */
 .picture { position: relative; overflow: hidden; background: #000; }
 .picture-layer { position: absolute; inset: 0; background: #000; }
-.picture-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.picture-layer img, .picture-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.picture-video-slot { position: absolute; inset: 0; }
 html.is-output, html.is-output body { background: #000; cursor: none; overflow: hidden; }
 .picture.output { position: fixed; inset: 0; cursor: none; }
 
@@ -89,7 +90,8 @@ main { flex: 1; overflow: auto; }
 .card { background: var(--panel); border: 2px solid transparent; border-radius: 12px; overflow: hidden; }
 .card.live { border-color: var(--live); }
 .thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #000; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.video-tag { position: absolute; right: 8px; bottom: 8px; background: rgba(0, 0, 0, .7); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 2px 6px; border-radius: 4px; }
 .thumb:hover { filter: brightness(1.15); }
 .black-tile { position: absolute; inset: 0; display: grid; place-items: center; color: #4d5468; font-weight: 600; letter-spacing: .08em; font-size: 12px; text-transform: uppercase; }
 .live-tag { position: absolute; top: 8px; left: 8px; background: var(--live); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 2px 7px; border-radius: 4px; }

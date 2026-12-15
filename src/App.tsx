@@ -7,6 +7,7 @@ import {
   deleteScene,
   getState,
   imageUrl,
+  isVideo,
   onChanged,
   onShowing,
   openOutput,
@@ -80,12 +81,13 @@ export function App() {
     <div className="app">
       <header className="topbar">
         <div className="onair">
-          <Picture className="onair-pic" src={onAir} fade={fadeNow} version={st.showing.at} />
+          <Picture className="onair-pic" src={onAir} fade={fadeNow} version={st.showing.at} video={st.showing.video} />
           <span className="onair-tag">ON AIR</span>
         </div>
         <div className="now">
           <div className="now-label" title={st.showing.label}>{st.showing.image ? st.showing.label : "Black"}</div>
           <div className="now-sub">
+            {st.showing.video ? `video${st.showing.video.loop ? ", looping" : ""} · ` : ""}
             {st.showing.from === "livestage" ? "from LiveStage" : st.showing.from === "manual" ? "picked here" : "at start"} · {new Date(st.showing.at).toLocaleTimeString([], { hour12: false })}
           </div>
         </div>
@@ -164,12 +166,20 @@ function ScenesPage({ st, act }: { st: UiState; act: (p: Promise<unknown>) => vo
 
 function SceneCard({ sc, st, act }: { sc: Scene; st: UiState; act: (p: Promise<unknown>) => void }) {
   const url = imageUrl(st.images, sc.image);
+  const video = isVideo(st.images, sc.image);
   const live = st.showing.scene === sc.id;
   const file = useRef<HTMLInputElement>(null);
   return (
     <div className={`card ${live ? "live" : ""}`}>
-      <button className="thumb" onClick={() => act(showScene(sc.id))} title={sc.image ? "Put on the projector" : "This scene has no picture: the projector goes black"}>
-        {url ? <img src={url} alt="" loading="lazy" draggable={false} /> : <span className="black-tile">{sc.image ? "Picture missing" : "Black"}</span>}
+      <button className="thumb" onClick={() => act(showScene(sc.id))} title={sc.image ? (video ? "Put on the projector (a video picked here loops from the top)" : "Put on the projector") : "This scene has no picture: the projector goes black"}>
+        {url && video ? (
+          <video src={`${url}#t=0.1`} muted playsInline preload="metadata" disablePictureInPicture />
+        ) : url ? (
+          <img src={url} alt="" loading="lazy" draggable={false} />
+        ) : (
+          <span className="black-tile">{sc.image ? "Picture missing" : "Black"}</span>
+        )}
+        {url && video && <span className="video-tag">VIDEO</span>}
         {live && <span className="live-tag">ON AIR</span>}
       </button>
       <div className="card-text">
@@ -187,7 +197,7 @@ function SceneCard({ sc, st, act }: { sc: Scene; st: UiState; act: (p: Promise<u
             }}>Rename</button>
             <button className="link" onClick={() => file.current?.click()}>Picture…</button>
             <button className="link danger" onClick={() => confirm(`Delete "${sc.name}"?`) && act(deleteScene(sc.id))}>Delete</button>
-            <input ref={file} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => {
+            <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" hidden onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) act(setSceneImage(sc.id, f));
               e.target.value = "";
@@ -206,13 +216,13 @@ function AddScene({ onDone, act }: { onDone: () => void; act: (p: Promise<unknow
   return (
     <div className="add">
       <input className="input" placeholder="Scene name" value={name} autoFocus onChange={(e) => setName(e.target.value)} />
-      <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+      <input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
       <button className="btn primary" disabled={!file || !name.trim() || busy} onClick={() => {
         setBusy(true);
         act(addScene(name.trim(), file!).then(onDone).finally(() => setBusy(false)));
       }}>{busy ? "Adding…" : "Add"}</button>
       <button className="btn ghost" onClick={onDone}>Cancel</button>
-      <span className="muted small">A 16:9 picture the size of the projector (1920×1080 or 3840×2160) looks best.</span>
+      <span className="muted small">A 16:9 picture or video the size of the projector (1920×1080) looks best. Videos: H.264 MP4, no sound needed (they always play muted).</span>
     </div>
   );
 }

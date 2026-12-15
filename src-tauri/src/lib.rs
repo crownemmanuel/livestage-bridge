@@ -70,14 +70,15 @@ fn get_state(core: CoreState<'_>, net: State<'_, NetStatus>) -> UiState {
 fn show_scene(core: CoreState<'_>, id: String) -> Result<(), String> {
     let (image, label) = core.image_label(&id).ok_or("No such scene")?;
     let fade = core.settings.lock().unwrap().fade;
-    core.show(image, Some(id), label, "manual", fade);
+    // Picked by hand, a video loops from the top (LiveStage sends its own start and loop).
+    core.show(image, Some(id), label, "manual", fade, 0.0, true);
     Ok(())
 }
 
 #[tauri::command]
 fn show_black(core: CoreState<'_>) {
     let fade = core.settings.lock().unwrap().fade;
-    core.show(None, None, "Black".into(), "manual", fade);
+    core.show(None, None, "Black".into(), "manual", fade, 0.0, false);
 }
 
 /** Percent-decoding for the names the UI sends in headers (encodeURIComponent). */
@@ -309,7 +310,7 @@ pub fn run() {
                 host,
                 settings: Mutex::new(settings),
                 library: Mutex::new(library),
-                showing: Mutex::new(Showing { image: None, scene: None, label: "Black".into(), from: "start".into(), at: now_ms() }),
+                showing: Mutex::new(Showing { image: None, video: None, scene: None, label: "Black".into(), from: "start".into(), at: now_ms() }),
                 contact: Mutex::new(None),
                 peers: Mutex::new(HashMap::new()),
                 output: Mutex::new(OutputStatus::default()),

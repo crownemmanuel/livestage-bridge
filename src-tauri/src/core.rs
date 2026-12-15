@@ -13,11 +13,21 @@ use crate::store::{now_ms, Disk, Library, Settings};
 #[serde(rename_all = "camelCase")]
 pub struct Showing {
     pub image: Option<String>,
+    /** The picture is a video: where it starts (seconds in, at `at`) and whether it loops. */
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub video: Option<VideoPlay>,
     pub scene: Option<String>,
     pub label: String,
     /** "livestage", "manual" or "start". */
     pub from: String,
     pub at: f64,
+}
+
+#[derive(Serialize, Clone, Copy, Debug)]
+pub struct VideoPlay {
+    pub offset: f64,
+    #[serde(rename = "loop")]
+    pub looped: bool,
 }
 
 #[derive(Serialize, Clone)]
@@ -81,9 +91,13 @@ impl Core {
         let _ = self.app.emit("bridge://changed", ());
     }
 
-    /** Put a picture (or black, `image` None) on the projector. */
-    pub fn show(&self, image: Option<String>, scene: Option<String>, label: String, from: &str, fade: f64) {
-        let showing = Showing { image, scene, label, from: from.to_string(), at: now_ms() };
+    /**
+     * Put a picture (or black, `image` None) on the projector. A video starts `offset` seconds in (now) and loops
+     * or holds its last frame; for a still, `offset` and `looped` are ignored.
+     */
+    pub fn show(&self, image: Option<String>, scene: Option<String>, label: String, from: &str, fade: f64, offset: f64, looped: bool) {
+        let video = image.as_deref().filter(|sha| self.disk.is_video(sha)).map(|_| VideoPlay { offset: if offset.is_finite() { offset.max(0.0) } else { 0.0 }, looped });
+        let showing = Showing { image, video, scene, label, from: from.to_string(), at: now_ms() };
         *self.showing.lock().unwrap() = showing.clone();
         let fade = if fade.is_finite() { fade.clamp(0.0, 30.0) } else { 0.0 };
         let _ = self.app.emit("bridge://showing", ShowingEvent { showing, fade });
@@ -116,7 +130,7 @@ impl Core {
     pub fn status_line(&self) -> String {
         let showing = self.showing.lock().unwrap().clone();
         let out = self.output.lock().unwrap().clone();
-        let what = if showing.image.is_some() { format!("Showing {}", showing.label) } else { "Black".to_string() };
+        let what = if showing.image.is_some() { format!("{} {}", if showing.video.is_some() { "Playing" } else { "Showing" }, showing.label) } else { "Black".to_string() };
         let wher = if out.open { format!("Output on {}", out.monitor.unwrap_or_else(|| "screen".into())) } else { out.warning.unwrap_or_else(|| "Output closed".into()) };
         format!("{what} · {wher}")
     }

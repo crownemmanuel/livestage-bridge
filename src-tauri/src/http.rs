@@ -10,7 +10,7 @@ use tiny_http::{Header, Method, Request, Response, Server};
 use crate::core::Core;
 use crate::store::{is_sha256, now_ms, Scene, MAX_IMAGE_BYTES};
 
-pub const BRIDGE_PROTOCOL: u32 = 1;
+pub const BRIDGE_PROTOCOL: u32 = 2;
 
 /** The running listener, so a port change can stop it and start another. */
 #[derive(Default)]
@@ -75,6 +75,11 @@ struct ShowBody {
     scene: Option<String>,
     #[serde(default)]
     label: String,
+    /** Protocol 2, videos: seconds in to start, and loop (default: once, then hold the last frame). */
+    #[serde(default)]
+    offset: f64,
+    #[serde(default, rename = "loop")]
+    looped: bool,
 }
 
 #[derive(Deserialize)]
@@ -143,14 +148,11 @@ fn handle(core: &Arc<Core>, mut req: Request) {
                 return respond(req, 400, json!({ "ok": false, "error": "Not a sha256" }));
             }
             let mime = req.headers().iter().find(|h| h.field.equiv("Content-Type")).map(|h| h.value.as_str().to_string());
-            let bytes = match read_body(&mut req, MAX_IMAGE_BYTES) {
-                Ok(b) => b,
-                Err(e) => return respond(req, 400, json!({ "ok": false, "error": e })),
-            };
-            if crate::store::sha256_hex(&bytes) != sha {
-                return respond(req, 400, json!({ "ok": false, "error": "The bytes do not hash to that sha256" }));
+            if req.body_length().unwrap_or(0) > MAX_IMAGE_BYTES {
+                return respond(req, 400, json!({ "ok": false, "error": "File too large (at most 1 GB)" }));
             }
-            match core.disk.store_image(&bytes, mime.as_deref()) {
+            // Streamed to disk while it is hashed: a video is never held in memory.
+            match core.disk.store_stream(req.as_reader(), Some(&sha), mime.as_deref()) {
                 Ok(_) => {
                     core.changed();
                     respond(req, 200, json!({ "ok": true }))
@@ -198,11 +200,11 @@ fn handle(core: &Arc<Core>, mut req: Request) {
             }
             match body.image {
                 Some(sha) if !core.disk.has_image(&sha) => {
-                    core.show(None, body.scene, body.label, "livestage", body.fade);
+                    core.show(None, body.scene, body.label, "livestage", body.fade, 0.0, false);
                     respond(req, 404, json!({ "ok": false, "missing": true }))
                 }
                 image => {
-                    core.show(image, body.scene, body.label, "livestage", body.fade);
+                    core.show(image, body.scene, body.label, "livestage", body.fade, body.offset, body.looped);
                     respond(req, 200, json!({ "ok": true }))
                 }
             }

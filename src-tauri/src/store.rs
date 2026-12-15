@@ -2,7 +2,7 @@
 //!
 //!   settings.json   this computer's settings (name, port, projector screen, follow LiveStage, fade)
 //!   library.json    the scenes: the ones LiveStage pushed (source "livestage") and the ones added here ("local")
-//!   images/<sha256>.<jpg|png|webp>   every picture, named by the sha256 of its file
+//!   images/<sha256>.<jpg|png|webp|mp4|webm|mov>   every picture (a still or a video), named by the sha256 of its file
 //!
 //! On the first start the default pack bundled with the app (resources/defaults: library.json + images/) is
 //! copied in, so the bridge already knows the show's scenes before LiveStage ever pushes them.
@@ -10,11 +10,14 @@
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::fs;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 pub const BRIDGE_PORT: u16 = 1465;
-pub const MAX_IMAGE_BYTES: usize = 64 * 1024 * 1024;
-const EXTS: [&str; 3] = ["jpg", "png", "webp"];
+/** The largest picture the bridge takes: 1 GB, so a video fits. */
+pub const MAX_IMAGE_BYTES: usize = 1024 * 1024 * 1024;
+const EXTS: [&str; 6] = ["jpg", "png", "webp", "mp4", "webm", "mov"];
+pub const VIDEO_EXTS: [&str; 3] = ["mp4", "webm", "mov"];
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(rename_all = "camelCase", default)]
@@ -85,12 +88,7 @@ pub fn is_sha256(s: &str) -> bool {
     s.len() == 64 && s.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
-pub fn sha256_hex(bytes: &[u8]) -> String {
-    let d = Sha256::digest(bytes);
-    d.iter().map(|b| format!("{b:02x}")).collect()
-}
-
-/** The file type from the first bytes (JPEG, PNG, WebP), else from the Content-Type. */
+/** The file type from the first bytes (JPEG, PNG, WebP, MP4, QuickTime, WebM), else from the Content-Type. */
 pub fn image_ext(bytes: &[u8], mime: Option<&str>) -> Option<&'static str> {
     if bytes.starts_with(&[0xff, 0xd8, 0xff]) {
         return Some("jpg");
@@ -101,10 +99,20 @@ pub fn image_ext(bytes: &[u8], mime: Option<&str>) -> Option<&'static str> {
     if bytes.len() > 12 && &bytes[0..4] == b"RIFF" && &bytes[8..12] == b"WEBP" {
         return Some("webp");
     }
+    // ISO media: a box size, then "ftyp" and the brand ("qt  " = QuickTime).
+    if bytes.len() >= 12 && &bytes[4..8] == b"ftyp" {
+        return Some(if &bytes[8..12] == b"qt  " { "mov" } else { "mp4" });
+    }
+    if bytes.starts_with(&[0x1a, 0x45, 0xdf, 0xa3]) {
+        return Some("webm");
+    }
     match mime.map(|m| m.split(';').next().unwrap_or("").trim().to_ascii_lowercase()).as_deref() {
         Some("image/jpeg") | Some("image/jpg") => Some("jpg"),
         Some("image/png") => Some("png"),
         Some("image/webp") => Some("webp"),
+        Some("video/mp4") => Some("mp4"),
+        Some("video/webm") => Some("webm"),
+        Some("video/quicktime") => Some("mov"),
         _ => None,
     }
 }
@@ -153,20 +161,59 @@ impl Disk {
         out
     }
 
-    /** Store an image's bytes under their sha256 (written to a temporary name, then renamed). */
+    /** Is this picture a video? */
+    pub fn is_video(&self, sha: &str) -> bool {
+        self.image_path(sha).and_then(|p| p.extension().map(|e| VIDEO_EXTS.contains(&e.to_string_lossy().as_ref()))).unwrap_or(false)
+    }
+
+    /** Store an image's bytes under their sha256. */
     pub fn store_image(&self, bytes: &[u8], mime: Option<&str>) -> Result<String, String> {
-        if bytes.len() > MAX_IMAGE_BYTES {
-            return Err(format!("Image too large ({} MB, at most 64 MB)", bytes.len() / 1_048_576));
-        }
-        let ext = image_ext(bytes, mime).ok_or("Not a JPEG, PNG or WebP image")?;
-        let sha = sha256_hex(bytes);
-        if self.has_image(&sha) {
-            return Ok(sha);
-        }
-        let tmp = self.images_dir().join(format!(".{sha}.{}.part", std::process::id()));
-        fs::write(&tmp, bytes).map_err(|e| format!("Could not save the image: {e}"))?;
-        fs::rename(&tmp, self.images_dir().join(format!("{sha}.{ext}"))).map_err(|e| format!("Could not save the image: {e}"))?;
-        Ok(sha)
+        self.store_stream(&mut std::io::Cursor::new(bytes), None, mime)
+    }
+
+    /**
+     * Store a picture read from `r` under its sha256, hashing as it goes to a temporary file (a 1 GB video is never
+     * held in memory), then renamed. With `expect`, a file that does not hash to it is thrown away.
+     */
+    pub fn store_stream(&self, r: &mut dyn Read, expect: Option<&str>, mime: Option<&str>) -> Result<String, String> {
+        let tmp = self.images_dir().join(format!(".upload-{:016x}.part", rand::random::<u64>()));
+        let result = (|| {
+            let mut f = fs::File::create(&tmp).map_err(|e| format!("Could not save the file: {e}"))?;
+            let mut hasher = Sha256::new();
+            let mut head: Vec<u8> = Vec::new();
+            let mut total = 0usize;
+            let mut buf = vec![0u8; 1 << 20];
+            loop {
+                let n = r.read(&mut buf).map_err(|e| format!("Upload interrupted: {e}"))?;
+                if n == 0 {
+                    break;
+                }
+                total += n;
+                if total > MAX_IMAGE_BYTES {
+                    return Err("File too large (at most 1 GB)".to_string());
+                }
+                if head.len() < 16 {
+                    head.extend_from_slice(&buf[..n.min(16 - head.len())]);
+                }
+                hasher.update(&buf[..n]);
+                f.write_all(&buf[..n]).map_err(|e| format!("Could not save the file: {e}"))?;
+            }
+            f.flush().map_err(|e| format!("Could not save the file: {e}"))?;
+            drop(f);
+            let sha: String = hasher.finalize().iter().map(|b| format!("{b:02x}")).collect();
+            if let Some(want) = expect {
+                if sha != want {
+                    return Err("The bytes do not hash to that sha256".to_string());
+                }
+            }
+            let ext = image_ext(&head, mime).ok_or("Not a JPEG, PNG, WebP, MP4, MOV or WebM file")?;
+            if !self.has_image(&sha) {
+                fs::rename(&tmp, self.images_dir().join(format!("{sha}.{ext}"))).map_err(|e| format!("Could not save the file: {e}"))?;
+            }
+            Ok(sha)
+        })();
+        let _ = fs::remove_file(&tmp);
+        result
     }
 
     fn read_json<T: for<'de> Deserialize<'de>>(&self, name: &str) -> Option<T> {
@@ -233,8 +280,8 @@ pub fn copy_default_images(disk: &Disk, defaults: &Path, lib: &Library) -> usize
         }
         let from = EXTS.iter().map(|e| defaults.join("images").join(format!("{sha}.{e}"))).find(|p| p.is_file());
         if let Some(from) = from {
-            if let Ok(bytes) = fs::read(&from) {
-                if disk.store_image(&bytes, None).is_ok() {
+            if let Ok(mut f) = fs::File::open(&from) {
+                if disk.store_stream(&mut f, None, None).is_ok() {
                     n += 1;
                 }
             }

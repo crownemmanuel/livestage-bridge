@@ -33,6 +33,8 @@ export interface Library {
 
 export interface Showing {
   image: string | null;
+  /** The picture is a video: it started `offset` seconds in at `at`, and loops or holds its last frame. */
+  video?: { offset: number; loop: boolean };
   scene: string | null;
   label: string;
   from: "livestage" | "manual" | "start";
@@ -128,6 +130,11 @@ export function imageUrl(images: Record<string, string>, sha: string | null): st
   if (!sha) return null;
   const p = images[sha];
   return p ? convertFileSrc(p) : null;
+}
+
+/** A video file (by the extension the bridge stored it under)? */
+export function isVideo(images: Record<string, string>, sha: string | null): boolean {
+  return !!sha && /\.(mp4|webm|mov)$/i.test(images[sha] ?? "");
 }
 
 export const sceneLabel = (s: Scene) => (s.code ? `${s.code} · ${s.name}` : s.name);

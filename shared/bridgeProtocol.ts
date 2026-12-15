@@ -11,7 +11,8 @@
 //
 //   GET  /bridge/hello                 → BridgeHello
 //   GET  /bridge/images                → { images: string[] }        sha256 (hex) of every image the bridge holds
-//   PUT  /bridge/images/<sha256>       body: the image file's bytes   (Content-Type image/jpeg | image/png | image/webp)
+//   PUT  /bridge/images/<sha256>       body: the file's bytes   (Content-Type image/jpeg | image/png | image/webp, and from
+//                                      protocol 2 video/mp4 | video/webm | video/quicktime: a picture can be a video)
 //                                      → { ok: true } | 400 { ok: false, error } when the bytes do not hash to <sha256>
 //   POST /bridge/scenes                body: BridgeScenesBody         the show's scenes and their pictures
 //                                      → { ok: true } | 409 { ok: false, missing: string[] } (send those images first)
@@ -22,17 +23,24 @@
 // Images are named by the sha256 of their file, so a picture is sent once and the show can be pushed again any
 // time: only what the bridge does not hold travels.
 //
+// Videos (protocol 2): any "image" may be a video file (H.264 MP4 plays everywhere). The bridge plays it muted, from
+// BridgeShowBody.offset seconds in, once (then holds its last frame) or looped (`loop`). LiveStage sends offset > 0
+// when it puts a video up late (a reconnect, a reload), so the projector stays in step with the show. A bridge with
+// protocol 1 holds no videos: LiveStage sends it none.
+//
 // No imports and only erasable TypeScript.
 
-export const BRIDGE_PROTOCOL = 1;
+export const BRIDGE_PROTOCOL = 2;
 /** The bridge's HTTP port. */
 export const BRIDGE_PORT = 1465;
 /** The largest image the bridge takes (bytes). */
-export const BRIDGE_MAX_IMAGE_BYTES = 64 * 1024 * 1024;
+export const BRIDGE_MAX_IMAGE_BYTES = 1024 * 1024 * 1024;
 
 export interface BridgeShowing {
   /** sha256 of the picture on the projector, or null for black. */
   image: string | null;
+  /** Protocol 2: the picture is a video, its start (seconds in) and whether it loops. */
+  video?: { offset: number; loop: boolean };
   /** The bridge scene it belongs to (a LiveStage scene id, or a local scene's id), when known. */
   scene: string | null;
   /** What the operator reads ("3.1 · Eli's lane, night"). */
@@ -94,6 +102,10 @@ export interface BridgeShowBody {
   /** The LiveStage scene it is for, if any. */
   scene: string | null;
   label: string;
+  /** Protocol 2, for a video: start this many seconds in (0 = the top). Ignored for a still. */
+  offset?: number;
+  /** Protocol 2, for a video: loop it (default false: play once, then hold the last frame). */
+  loop?: boolean;
 }
 
 /** A sha256 in hex, as the bridge names images. */
