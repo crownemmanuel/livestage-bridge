@@ -1,0 +1,487 @@
+{
+ "version": 1,
+ "show": "Salvation 2026: The House of David",
+ "syncedAt": null,
+ "scenes": [
+  {
+   "id": "scene_yzy47i188bo",
+   "code": "1.1",
+   "name": "Preshow (incoming v14)",
+   "group": "Preshow",
+   "image": "d7f3c3e3c701d1730e02dd181b1b70bb42c7875aa0921b91039aee71caccf761",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1dkblokg77b",
+   "code": "2.1",
+   "name": "Prologue 0 · The Book (opening → the real field)",
+   "group": "Prologue · The Promise",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1xrbwc01asy",
+   "code": "2.2",
+   "name": "Prologue 2 · The Lion on the Rock",
+   "group": "Prologue · The Promise",
+   "image": "26c90233ace50fc951a7db5294f6e0ba499905cd90f11beb09a69e8c10a03dc3",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_btdwfr1qlps",
+   "code": "2.3",
+   "name": "Prologue 3 · David's Song (the lion defeated)",
+   "group": "Prologue · The Promise",
+   "image": "e7dabb1ef6b6ab67e68b04f2f78b8bfdc14b082885d11cab413cfab9dbf6a0a5",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_8b54faf3zx0",
+   "code": "2.4",
+   "name": "Prologue 4 · The Valley of Elah (Goliath)",
+   "group": "Prologue · The Promise",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_8yrw2b1m59v",
+   "code": "2.5",
+   "name": "Prologue 4 · The Valley of Elah (backlit Goliath)",
+   "group": "Prologue · The Promise",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_o9ukr43b691",
+   "code": "2.6",
+   "name": "Prologue 4b · The Crowning (backlit Goliath)",
+   "group": "Prologue · The Promise",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_llpspnq1xkf",
+   "code": "2.7",
+   "name": "Prologue 5 · The Story film (King → Names → Babylon → Isaiah → Jacob)",
+   "group": "Prologue · The Promise",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1ee655e1qgy",
+   "code": "2.8",
+   "name": "Prologue 6 · Names → Jacob → SALVATION → Bethlehem",
+   "group": "Prologue · The Promise",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1kuo4c5qgph",
+   "code": "3.1",
+   "name": "Scene 1 · Joseph is back! (the street, morning)",
+   "group": "Scene 1 · Joseph Is Back!",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_njqam1m9ex0",
+   "code": "3.2",
+   "name": "Scene 1 · The workshop (the day turns gold, then dusk)",
+   "group": "Scene 1 · Joseph Is Back!",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_uzifep1poq4",
+   "code": "3.3",
+   "name": "Scene 1 · A few weeks later (time-lapse, farewell at dawn)",
+   "group": "Scene 1 · Joseph Is Back!",
+   "image": "899e4f1a8445c0734e7dfad66f15c0072fd54aae635d7874f1008df3ca788f71",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_6nqg0f18f8r",
+   "code": "3.4",
+   "name": "Scene 1 · Leaving Bethlehem (TR-02, the flight out)",
+   "group": "Scene 1 · Joseph Is Back!",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_2rxhme8vn8u",
+   "code": "4.1",
+   "name": "Scene 2 · Nazareth market, midday to dusk",
+   "group": "Scene 2 · The New Carpenter in Nazareth",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_zjae7l644m0",
+   "code": "5.1",
+   "name": "Scene 3 · Eli's lane, night",
+   "group": "Scene 3 · The Talk of the Town",
+   "image": "845260722d3bbad23c170a583aa60134058b2b7475b90f295c8c057b66a91e94",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_c8rzgff0hgu",
+   "code": "6.1",
+   "name": "Joseph's workshop street, golden hour",
+   "group": "Scene 4 · Mary Meets Joseph",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_uwigi91gnya",
+   "code": "7.1",
+   "name": "Workshop ⇄ Eli's lane",
+   "group": "Scene 5 · Joseph Finds Love",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_jb5b3611ynu",
+   "code": "8.1",
+   "name": "The square, decorated for the betrothal",
+   "group": "Scene 6 · The Betrothal",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1q4kny9fpi5",
+   "code": "9.1",
+   "name": "Workshop and half-built house, late afternoon",
+   "group": "Scene 7 · The Big News",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1k1mtd41bj1",
+   "code": "10.1",
+   "name": "Half-built house, night",
+   "group": "Scene 8 · What Is Right?",
+   "image": "06e2987c494fed67ad82c39848489b65babeb9b464eca2636426f923446e9a1b",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1knvi5c11m9",
+   "code": "11.1",
+   "name": "The Dilemma · Joseph ⇄ Mary",
+   "group": "Scene 9 · The Dilemma",
+   "image": "06e2987c494fed67ad82c39848489b65babeb9b464eca2636426f923446e9a1b",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_m4i3uw5g5yo",
+   "code": "12.1",
+   "name": "Scene 10 · The Law Stands (v2)",
+   "group": "Scene 10 · The Law Stands",
+   "image": "845260722d3bbad23c170a583aa60134058b2b7475b90f295c8c057b66a91e94",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_9ihg37rxrha",
+   "code": "13.1",
+   "name": "Intermission",
+   "group": "Intermission",
+   "image": "d7f3c3e3c701d1730e02dd181b1b70bb42c7875aa0921b91039aee71caccf761",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_q6t4yp1sbpn",
+   "code": "14.1",
+   "name": "Scene 11 · Dream: stars (draft)",
+   "group": "Scene 11 · Joseph's Dream",
+   "image": "854cb4eb04c9ed75959d64542d78b2797334ff223b897f74e3f485d159c56a3e",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_18c395s1vcn",
+   "code": "14.2",
+   "name": "Scene 11 · Joseph’s dream room (incoming v12)",
+   "group": "Scene 11 · Joseph's Dream",
+   "image": "854cb4eb04c9ed75959d64542d78b2797334ff223b897f74e3f485d159c56a3e",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_kykmae1aipd",
+   "code": "14.3",
+   "name": "Joseph’s Dream · Blue mist",
+   "group": "Scene 11 · Joseph's Dream",
+   "image": "854cb4eb04c9ed75959d64542d78b2797334ff223b897f74e3f485d159c56a3e",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_10tlo6f12op",
+   "code": "15.1",
+   "name": "Scene 12 · Mary's house, night",
+   "group": "Scene 12 · The Truth Revealed",
+   "image": "845260722d3bbad23c170a583aa60134058b2b7475b90f295c8c057b66a91e94",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1pv308pvgk5",
+   "code": "16.1",
+   "name": "Scene 13 · Mary's house",
+   "group": "Scene 13 · Caesar's Decree",
+   "image": "845260722d3bbad23c170a583aa60134058b2b7475b90f295c8c057b66a91e94",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1am1hn3clbs",
+   "code": "17.1",
+   "name": "Scene 14 · Map: Nazareth to Bethlehem (draft)",
+   "group": "Scene 14 · The Journey",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1dl7kd41ead",
+   "code": "17.2",
+   "name": "Scene 14 · Road: heat (draft)",
+   "group": "Scene 14 · The Journey",
+   "image": "375b4a253fc0740119a80360208af8e9cfce4360d923b41db6aa8646d4f77f73",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1ib55s61pnf",
+   "code": "17.3",
+   "name": "Scene 14 · Road: storm (draft)",
+   "group": "Scene 14 · The Journey",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_d0d8e1mokru",
+   "code": "17.4",
+   "name": "Scene 14 · Road: cold (draft)",
+   "group": "Scene 14 · The Journey",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_m9dw2o161u9",
+   "code": "17.5",
+   "name": "Scene 14 · Road: starry night (draft)",
+   "group": "Scene 14 · The Journey",
+   "image": "87fedc7a235daa997561b0b61f96cd0440ebe3715e58bd969f8d96969cfa6885",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_myq66a18ya9",
+   "code": "17.6",
+   "name": "Scene 14 · Bethlehem's gates (draft)",
+   "group": "Scene 14 · The Journey",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1gslybltcd6",
+   "code": "18.1",
+   "name": "Scene 15 · Bethlehem street, night (draft)",
+   "group": "Scene 15 · No Room",
+   "image": "4298147c2cc8f59052708f8505bd9d29b899f8e6455cf225917376fcbddeb9ff",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_100vdua1ky8",
+   "code": "18.2",
+   "name": "Scene 15 · Bethlehem street, first stars (incoming v14)",
+   "group": "Scene 15 · No Room",
+   "image": "4298147c2cc8f59052708f8505bd9d29b899f8e6455cf225917376fcbddeb9ff",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1ic1poa1sij",
+   "code": "18.3",
+   "name": "Scene 15 · Snow, deep night (draft)",
+   "group": "Scene 15 · No Room",
+   "image": "d445e355213982cc2c9aa6f423a819717d33477bec0962f020e6aa494544a540",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_wl3dwvgj5h9",
+   "code": "18.4",
+   "name": "Scene 15 · Bethlehem arrival, evening",
+   "group": "Scene 15 · No Room",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_eobd8u1qlzw",
+   "code": "19.1",
+   "name": "Scene 16 · Hannah's lower room (draft)",
+   "group": "Scene 16 · Joy to the World",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_q5d16g1t8gh",
+   "code": "19.2",
+   "name": "Scene 16 · Hannah's lower room (draft) (incoming v12)",
+   "group": "Scene 16 · Joy to the World",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1cl3ydwesd0",
+   "code": "19.3",
+   "name": "Joy to the World • Breathe rehearsal",
+   "group": "Scene 16 · Joy to the World",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1ib5abaz0q9",
+   "code": "20.1",
+   "name": "Scene 17 · Hillside with sheep (incoming v12)",
+   "group": "Scene 17 · Good News to the Shepherds",
+   "image": "7cf5d002a792706df11c54bdba74eb55c9b897e4d810ee48c176ac6c83da0363",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1oioo1q1vya",
+   "code": "20.2",
+   "name": "Scene 17 · The real starry hills (draft)",
+   "group": "Scene 17 · Good News to the Shepherds",
+   "image": "a07be2b5115b33cedf4528840f74e1dbbb86f7ab48417b4c2f76a76e28ef9907",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_u2xne5ah8ez",
+   "code": "20.3",
+   "name": "Scene 17 · Bethlehem street at night (incoming v12)",
+   "group": "Scene 17 · Good News to the Shepherds",
+   "image": "4298147c2cc8f59052708f8505bd9d29b899f8e6455cf225917376fcbddeb9ff",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_edmdtn1ffi9",
+   "code": "20.4",
+   "name": "Scene 17 · The angelic host (draft)",
+   "group": "Scene 17 · Good News to the Shepherds",
+   "image": "54f53332080620ad7a39edde63599cc97acaac4f97ef510d5d86c52e612914e9",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_2cgdgr1spps",
+   "code": "21.1",
+   "name": "Scene 18 · The lower room, star beam (draft)",
+   "group": "Scene 18 · Worship the Newborn King",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_qkcouthibln",
+   "code": "21.2",
+   "name": "Scene 18 · Adoration, Hannah’s lower room (incoming v12)",
+   "group": "Scene 18 · Worship the Newborn King",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_mk3dpm1k25a",
+   "code": "21.3",
+   "name": "Worship the Newborn King · O Come",
+   "group": "Scene 18 · Worship the Newborn King",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_u3t5nwi2tb0",
+   "code": "22.1",
+   "name": "Scene 19 · Light over Bethlehem (draft)",
+   "group": "Scene 19 · Escape to Egypt",
+   "image": "2426e675c9bb4a1d2639a521771bdcf18cfb9dfec3df96ea7c99d382dac4b275",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1a6r2lhr0zn",
+   "code": "22.2",
+   "name": "Scene 19 · Bethlehem house, night (incoming v12)",
+   "group": "Scene 19 · Escape to Egypt",
+   "image": "4298147c2cc8f59052708f8505bd9d29b899f8e6455cf225917376fcbddeb9ff",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_18gmbiu1cc9",
+   "code": "22.3",
+   "name": "Scene 19 · Map: Egypt and home (draft)",
+   "group": "Scene 19 · Escape to Egypt",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_xjt6rm1onbx",
+   "code": "22.4",
+   "name": "Scene 19 · Nazareth workshop, coda (draft) (incoming v12)",
+   "group": "Scene 19 · Escape to Egypt",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_hjkonsy0ntl",
+   "code": "23.1",
+   "name": "Scene 20 · Temple courts (draft)",
+   "group": "Scene 20 · The Promise Keeper",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1pl6eb31iw0",
+   "code": "23.2",
+   "name": "Scene 20 · Three crosses (draft)",
+   "group": "Scene 20 · The Promise Keeper",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1ataifyhhoj",
+   "code": "23.3",
+   "name": "Scene 20 · Invitation wash (draft)",
+   "group": "Scene 20 · The Promise Keeper",
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_vztfwlm5c0p",
+   "code": "24.1",
+   "name": "Salvation · The House of David",
+   "group": "Closing",
+   "image": "d7f3c3e3c701d1730e02dd181b1b70bb42c7875aa0921b91039aee71caccf761",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_adttur1jom6",
+   "code": "24.2",
+   "name": "Feedback QR Code",
+   "group": "Closing",
+   "image": "d7f3c3e3c701d1730e02dd181b1b70bb42c7875aa0921b91039aee71caccf761",
+   "source": "livestage"
+  },
+  {
+   "id": "scene_1p7fdj31mh1",
+   "code": "25",
+   "name": "TEMP Lobby display test (344×1032)",
+   "group": null,
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_ijirw3146g8",
+   "code": "26",
+   "name": "TEST · Thunder speakers",
+   "group": null,
+   "image": null,
+   "source": "livestage"
+  },
+  {
+   "id": "scene_pcq7lf112w0",
+   "code": "27",
+   "name": "TEST · Thunder walk (loop)",
+   "group": null,
+   "image": null,
+   "source": "livestage"
+  }
+ ]
+}
